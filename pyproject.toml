@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "selenium-proxyhat"
+version = "0.1.0"
+description = "ProxyHat residential proxies for Selenium — authenticated Chrome via an auto-generated auth extension, sticky sessions, geo-targeting, rotation."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "ProxyHat", email = "support@proxyhat.com" }]
+keywords = [
+    "selenium",
+    "webdriver",
+    "proxy",
+    "residential-proxy",
+    "proxyhat",
+    "chrome",
+    "browser-automation",
+    "sticky-session",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Internet :: Proxy Servers",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = ["proxyhat>=0.2.0", "selenium>=4.10"]
+
+[project.urls]
+Homepage = "https://proxyhat.com"
+Documentation = "https://docs.proxyhat.com"
+Repository = "https://github.com/ProxyHatCom/selenium-proxyhat"
+
+[project.optional-dependencies]
+# selenium-wire is an OPTIONAL alternative to the generated auth extension.
+# proxyhat_seleniumwire_options() builds its options dict without importing it;
+# install this extra only if you want to run a selenium-wire driver.
+seleniumwire = ["selenium-wire>=5.1"]
+dev = ["pytest>=7.0", "ruff>=0.4"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/selenium_proxyhat"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
