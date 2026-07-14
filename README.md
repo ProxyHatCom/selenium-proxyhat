@@ -7,6 +7,10 @@ Route [Selenium](https://www.selenium.dev/) Chrome through [ProxyHat](https://pr
 [![PyPI](https://img.shields.io/pypi/v/selenium-proxyhat)](https://pypi.org/project/selenium-proxyhat/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+> [!TIP]
+> **Recommended proxies — [ProxyHat](https://proxyhat.com?utm_source=github&utm_medium=readme&utm_campaign=selenium&utm_content=callout) residential IPs.** Every feature in this package is tested end-to-end against ProxyHat and works great. First-class integration; also works with any proxy, or none.
+
+
 ## Why
 
 Chrome's `--proxy-server` flag **can't carry a username and password**, so pointing Selenium at a credentialed residential gateway normally means an ugly `page.authenticate` / CDP dance or an extra proxy dependency. And running a real browser from a datacenter IP gets flagged, CAPTCHA-walled, and blocked anyway.
