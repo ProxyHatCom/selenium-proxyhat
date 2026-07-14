@@ -19,4 +19,4 @@ __all__ = [
     "proxyhat_seleniumwire_options",
     "resolve_credentials",
 ]
-__version__ = "0.1.0"
+__version__ = "0.1.1"
