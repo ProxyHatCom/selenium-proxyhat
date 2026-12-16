@@ -41,7 +41,7 @@ def test_sticky_false_rotates():
 def test_socks5_protocol():
     opts = proxyhat_seleniumwire_options(username="ph-1", password="pw", protocol="socks5")
     parts = urlsplit(opts["proxy"]["http"])
-    assert parts.scheme == "socks5"
+    assert parts.scheme == "socks5h"
     assert parts.port == 1080
 
 

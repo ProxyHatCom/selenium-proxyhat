@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "selenium-proxyhat"
-version = "0.1.1"
+version = "0.2.0"
 description = "ProxyHat residential proxies for Selenium — authenticated Chrome via an auto-generated auth extension, sticky sessions, geo-targeting, rotation."
 readme = "README.md"
 license = "MIT"
@@ -32,7 +32,7 @@ classifiers = [
     "Topic :: Internet :: Proxy Servers",
     "Topic :: Software Development :: Testing",
 ]
-dependencies = ["proxyhat>=0.2.0", "selenium>=4.10"]
+dependencies = ["proxyhat>=0.3.0,<0.4", "selenium>=4.10,<5"]
 
 [project.urls]
 Homepage = "https://proxyhat.com"
@@ -43,7 +43,7 @@ Repository = "https://github.com/ProxyHatCom/selenium-proxyhat"
 # selenium-wire is an OPTIONAL alternative to the generated auth extension.
 # proxyhat_seleniumwire_options() builds its options dict without importing it;
 # install this extra only if you want to run a selenium-wire driver.
-seleniumwire = ["selenium-wire>=5.1"]
+seleniumwire = ["selenium-wire>=5.1,<6"]
 dev = ["pytest>=7.0", "ruff>=0.4"]
 
 [tool.hatch.build.targets.wheel]
