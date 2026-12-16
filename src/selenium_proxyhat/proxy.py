@@ -27,7 +27,7 @@ from proxyhat import (
 )
 
 from selenium_proxyhat._extension import write_auth_extension
-from selenium_proxyhat._resolve import resolve_credentials
+from selenium_proxyhat._resolve import require_region_for_city, resolve_credentials
 
 if TYPE_CHECKING:
     from selenium.webdriver import Chrome
@@ -87,6 +87,7 @@ def proxyhat_chrome_options(
     )
     # Build the targeting username once so a sticky session mints a single sid
     # that is shared by the --proxy-server auth and the whole browser session.
+    require_region_for_city(region, city)
     gateway_username = build_proxy_username(
         user,
         country=country,
@@ -138,6 +139,7 @@ def proxyhat_seleniumwire_options(
     )
     # Build one URL (one sid when sticky) and reuse it for http and https so the
     # session stays on a single residential IP.
+    require_region_for_city(region, city)
     url = build_connection_url(
         username=user,
         password=pw,

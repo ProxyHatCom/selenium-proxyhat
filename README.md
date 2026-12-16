@@ -15,7 +15,7 @@ Route [Selenium](https://www.selenium.dev/) Chrome through [ProxyHat](https://pr
 
 Chrome's `--proxy-server` flag **can't carry a username and password**, so pointing Selenium at a credentialed residential gateway normally means an ugly `page.authenticate` / CDP dance or an extra proxy dependency. And running a real browser from a datacenter IP gets flagged, CAPTCHA-walled, and blocked anyway.
 
-`selenium-proxyhat` fixes both. It plugs ProxyHat's residential IPs (50M+ across 148+ countries) into Selenium and handles gateway auth by auto-generating a tiny in-memory Chrome extension that answers the proxy's auth challenge — **works with vanilla Selenium, no selenium-wire required**. One pinned residential IP per session by default, so cookies and fingerprint stay consistent while your script works.
+`selenium-proxyhat` fixes both. It plugs ProxyHat's residential IPs (50M+ across 195+ countries) into Selenium and handles gateway auth by auto-generating a tiny in-memory Chrome extension that answers the proxy's auth challenge — **works with vanilla Selenium, no selenium-wire required**. One pinned residential IP per session by default, so cookies and fingerprint stay consistent while your script works.
 
 ## Install
 
@@ -67,7 +67,7 @@ Pass them explicitly or via environment variables — options win over env:
 proxyhat_chrome_options(
     country="us",      # ISO code or "any" (default)
     region="california",
-    city="new_york",
+    city="los_angeles",
     filter="high",     # AI IP-quality tier
     sticky="30m",      # session lifetime (default); sticky=False rotates every request
 )
@@ -108,6 +108,14 @@ driver = webdriver.Chrome(
 ```
 
 selenium-wire is an **optional** extra; `proxyhat_seleniumwire_options()` only builds the dict and never imports it. It also supports `protocol="socks5"` for an authenticated SOCKS5 upstream (which the extension path does not).
+
+## Parallel use
+
+A sticky `sid` pins one exit IP, and one `sid` saturates at roughly 4-5 parallel tunnels — past that the gateway starts refusing connections. Each `proxyhat_chrome_options(...)` / `proxyhat_driver(...)` call mints its own `sid`, so give every parallel driver its own proxy instead of sharing one across a Selenium Grid. For high-volume scraping pass `sticky=False` to rotate.
+
+## Docs
+
+Full gateway reference (username grammar, ports, sticky vs rotating, city needs region): <https://docs.proxyhat.com/connecting>. Agent-oriented notes: [AGENTS.md](AGENTS.md).
 
 ## License
 
