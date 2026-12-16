@@ -32,7 +32,7 @@ classifiers = [
     "Topic :: Internet :: Proxy Servers",
     "Topic :: Software Development :: Testing",
 ]
-dependencies = ["proxyhat>=0.2.0,<1.0", "selenium>=4.10,<5"]
+dependencies = ["proxyhat>=0.2.0,<0.3", "selenium>=4.10,<5"]
 
 [project.urls]
 Homepage = "https://proxyhat.com"
