@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "selenium-proxyhat"
-version = "0.1.2"
+version = "0.2.0"
 description = "ProxyHat residential proxies for Selenium — authenticated Chrome via an auto-generated auth extension, sticky sessions, geo-targeting, rotation."
 readme = "README.md"
 license = "MIT"
