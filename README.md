@@ -15,7 +15,7 @@ Route [Selenium](https://www.selenium.dev/) Chrome through [ProxyHat](https://pr
 
 Chrome's `--proxy-server` flag **can't carry a username and password**, so pointing Selenium at a credentialed residential gateway normally means an ugly `page.authenticate` / CDP dance or an extra proxy dependency. And running a real browser from a datacenter IP gets flagged, CAPTCHA-walled, and blocked anyway.
 
-`selenium-proxyhat` fixes both. It plugs ProxyHat's residential IPs (50M+ across 195+ countries) into Selenium and handles gateway auth by auto-generating a tiny in-memory Chrome extension that answers the proxy's auth challenge — **works with vanilla Selenium, no selenium-wire required**. One pinned residential IP per session by default, so cookies and fingerprint stay consistent while your script works.
+`selenium-proxyhat` fixes both. It plugs ProxyHat's residential IPs (50M+ across 150+ countries) into Selenium and handles gateway auth by auto-generating a tiny in-memory Chrome extension that answers the proxy's auth challenge — **works with vanilla Selenium, no selenium-wire required**. One pinned residential IP per session by default, so cookies and fingerprint stay consistent while your script works.
 
 ## Install
 
